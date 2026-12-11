@@ -7,6 +7,28 @@ import ProductCard from '../components/ProductCard'
 import Carousel from '../components/Carousel'
 import { IconFacebook, IconLinkedin, IconPinterest, IconTelegram, IconX } from '../components/Icons'
 import NotFound from './NotFound'
+import Seo from '../components/Seo'
+import { absUrl, INDEXED_PRODUCTS } from '../seo'
+
+// Pas de note ni d'avis ici : Google exige des avis authentiques et lisibles sur la page.
+function productLd(p, path, description) {
+  const prices = p.variations.length ? p.variations.map((v) => v.price) : [p.price]
+  const min = Math.min(...prices), max = Math.max(...prices)
+  const offer = { priceCurrency: 'EUR', url: absUrl(path), availability: `https://schema.org/${p.inStock ? 'InStock' : 'OutOfStock'}` }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product', name: p.name, description, image: p.images.map(absUrl), ...(p.sku && { sku: p.sku }),
+        offers: min === max ? { '@type': 'Offer', price: min, ...offer } : { '@type': 'AggregateOffer', lowPrice: min, highPrice: max, offerCount: prices.length, ...offer },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [['Accueil', '/'], ['Boutique', '/shop/'], [p.name, path]].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absUrl(to) })),
+      },
+    ],
+  }
+}
 
 export default function Product() {
   const { slug } = useParams()
@@ -19,11 +41,14 @@ export default function Product() {
   const mainCat = p.categories.find((c) => c.slug !== 'popular-peptides') || p.categories[0]
   const related = products.filter((x) => x !== p && x.categories.some((c) => p.categories.some((d) => d.slug === c.slug))).slice(0, 8)
   const url = typeof window !== 'undefined' ? window.location.href : ''
+  const path = `/product/${p.slug}/`
+  const seo = INDEXED_PRODUCTS[p.slug]
   return (
     <div className="container product-page">
+      <Seo path={path} title={seo?.title || `${p.name} | Labo Peptide`} description={seo?.description} image={p.images[0]} type="product" index={!!seo} jsonLd={seo && productLd(p, path, seo.description)} />
       <div className="product-top">
         <div className={'gallery' + (zoom ? ' zoom' : '')} onClick={() => setZoom(!zoom)}>
-          <img src={p.images[0]} alt={p.name} />
+          <img src={p.images[0]} alt={p.name} loading="lazy" decoding="async" />
         </div>
         <div className="summary">
           <div className="summary-nav">

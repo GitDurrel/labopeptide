@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { categories, priceInfo, products } from '../data'
 import ProductCard from '../components/ProductCard'
-import { PageTitle } from '../components/Bits'
+import PageTitle from '../components/PageTitle'
+import Seo from '../components/Seo'
 
 const PER_PAGE = 24
 const minPrice = (p) => { const i = priceInfo(p); return i.range ? i.range[0] : i.price }
@@ -35,6 +36,9 @@ export default function Shop() {
 
   return (
     <>
+      {cat || q
+        ? <Seo path={cat && `/product-category/${cat}/`} title={`${title} | Labo Peptide`} index={false} />
+        : <Seo path="/shop/" />}
       <PageTitle title={title} crumbs={[<Link to="/">Accueil</Link>, category ? <Link to="/shop/">Boutique</Link> : null, category?.name].filter(Boolean)} />
       <div className="container shop">
         <aside className="shop-side">

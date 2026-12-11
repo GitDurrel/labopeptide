@@ -1,6 +1,8 @@
 """Convert WooCommerce API dumps into src/data/*.json and list images to download."""
 import json, glob, re, html, sys, os
 SRC, OUT = sys.argv[1], sys.argv[2]
+# Adresse du site WooCommerce d'où viennent les exports (3e argument facultatif)
+SITE = (sys.argv[3] if len(sys.argv) > 3 else 'https://labopeptide.com').rstrip('/')
 imgs = {}
 def local(url):
     if not url: return ''
@@ -12,9 +14,9 @@ def clean(h):
     h = re.sub(r'\s(class|id|style|data-[\w-]+)="[^"]*"', '', h)
     h = re.sub(r'<div[^>]*>|</div>', '', h)
     h = re.sub(r'<p>\s*</p>', '', h)
-    h = re.sub(r'src="(https://miapepptide\.com/wp-content/uploads/[^"]+)"', lambda m: 'src="%s"' % local(m.group(1)), h)
+    h = re.sub(r'src="(' + re.escape(SITE) + r'/wp-content/uploads/[^"]+)"', lambda m: 'src="%s"' % local(m.group(1)), h)
     h = re.sub(r'\ssrcset="[^"]*"|\ssizes="[^"]*"', '', h)
-    h = h.replace('https://miapepptide.com', '')
+    h = h.replace(SITE, '')
     return h.strip()
 money = lambda s: int(s) / 100 if s not in (None, '') else 0
 var = {}
@@ -54,7 +56,7 @@ extra = ['2026/05/Logo-removebg-preview-e1762657002149.png', '2026/05/37-2.png',
  '2026/05/product-12-2.png', '2026/05/product-12-3.png', '2026/05/broduct-12-B-2.png', '2026/05/brand-3-1.png', '2026/05/24.png',
  '2026/05/cropped-Logo-removebg-preview-e1762657002149-192x192.png']
 extra += ['2026/06/' + x for x in ['tr30-566x800.png','rt15-619x800.png','cgl15-542x800.jpeg','bpc-157-542x800.jpeg','RT60-542x800.jpeg','RT30-542x800.jpeg','sk10-542x800.png','TR60-542x800.jpeg','TR30-542x800.jpeg','tsm10-542x800.png','nj500-1-542x800.png']]
-for e in extra: local('https://miapepptide.com/wp-content/uploads/' + e)
+for e in extra: local(SITE + '/wp-content/uploads/' + e)
 with open(f'{SRC}/imglist.txt', 'w') as fh:
     for u, n in imgs.items(): fh.write(f'{u} {n}\n')
 print(len(prods), 'products', len(imgs), 'images')

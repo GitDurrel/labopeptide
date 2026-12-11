@@ -1,12 +1,14 @@
 export const SITE = {
   name: 'PEPTIDE DES LABORATOIRES',
   brand: 'Labo Peptide',
+  url: 'https://labopeptide.com', // adresse officielle, sans / final (canonical, sitemap)
   email: 'support@labopeptide.com',
   phone: '+33753012117',
-  whatsapp: '+33753012117',
+  whatsapp: '33753012117',
   telegram: 'https://t.me/+16367758198',
   topbar: 'Bonjour cher client, bienvenue dans le plus grand groupe de peptides',
-  logo: '/images/2026_05_Logo-removebg-preview-e1762657002149.png',
+  logo: '/images/logo.svg',
+  logoLight: '/images/logo-light.svg',
   socials: {
     facebook: '#', x: '#', pinterest: '#', linkedin: '#', telegram: 'https://t.me/+16367758198',
   },

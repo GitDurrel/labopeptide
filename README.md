@@ -1,6 +1,6 @@
 # LABO PEPTIDE — site React
 
-Refonte React (Vite + React Router) de miapepptide.com, charte graphique verte.
+Refonte React (Vite + React Router) de labopeptide.com, charte graphique verte.
 
 ## Lancer en local
 ```bash
@@ -16,6 +16,10 @@ npm run build      # génère dist/ à mettre en ligne
 - `src/pages/content.js` — FAQ, images des pages, certificats (COA)
 - `src/index.css` — couleurs (variables `--green-*` en haut du fichier)
 - `public/images/` — toutes les images
+
+## SEO
+- `src/seo.js` — titres, descriptions et pages/produits proposés à Google
+- `npm run build` régénère `public/sitemap.xml` et `public/robots.txt` (ou `node scripts/sitemap.mjs`)
 
 ## Fonctionnement des commandes
 Pas de paiement en ligne : panier et checkout envoient la commande sur WhatsApp

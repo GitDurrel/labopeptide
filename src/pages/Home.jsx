@@ -5,6 +5,17 @@ import ProductCard from '../components/ProductCard'
 import Carousel from '../components/Carousel'
 import { IconArrowCircle } from '../components/Icons'
 import { IMG } from './content'
+import Seo from '../components/Seo'
+import { SITE } from '../config'
+import { absUrl, OG_IMAGE } from '../seo'
+
+const HOME_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': absUrl('/#organization'), name: SITE.brand, url: absUrl('/'), logo: absUrl(OG_IMAGE), email: SITE.email, telephone: SITE.phone },
+    { '@type': 'WebSite', '@id': absUrl('/#website'), name: SITE.brand, url: absUrl('/'), inLanguage: 'fr', publisher: { '@id': absUrl('/#organization') } },
+  ],
+}
 
 function Tabs({ tabs, active, onChange }) {
   return (
@@ -31,6 +42,7 @@ export default function Home() {
 
   return (
     <>
+      <Seo path="/" jsonLd={HOME_LD} />
       <section className="hero" style={{ backgroundImage: `linear-gradient(rgba(4,47,30,.62),rgba(4,47,30,.62)),url(${IMG.lab})` }}>
         <div className="container">
           <h1>Peptides de recherche premium</h1>
@@ -46,11 +58,11 @@ export default function Home() {
       </section>
 
       <section className="container section about-home">
-        <img src={IMG.lab} alt="Laboratoire Labo Peptide" loading="lazy" />
+        <img src={IMG.lab} alt="Laboratoire Labo Peptide" loading="lazy" decoding="async" />
         <div>
           <p className="eyebrow">Notre entreprise</p>
           <h2>À PROPOS DE LABO PEPTIDE</h2>
-          <p className="about-text">LaboPeptide™ est un fournisseur de confiance de peptides de recherche premium, offrant qualité, régularité et fiabilité aux chercheurs du monde entier. Nous travaillons exclusivement avec des fabricants certifiés OMS/BPF et conformes à la norme ISO 9001:2015 afin de garantir les plus hauts standards de pureté et une intégrité irréprochable des produits. Notre exigence dexcellence nous permet de proposer un rapport qualité-prix exceptionnel tout en maintenant une qualité de premier plan. LaboPeptide™ est fier de soutenir la communauté scientifique avec des produits fiables et des ressources de recherche à jour qui contribuent à faire progresser l’étude des peptides et des protéines.</p>
+          <p className="about-text">LaboPeptide™ est un fournisseur de confiance de peptides de recherche premium, offrant qualité, régularité et fiabilité aux chercheurs du monde entier. Nous travaillons exclusivement avec des fabricants certifiés OMS/BPF et conformes à la norme ISO 9001:2015 afin de garantir les plus hauts standards de pureté et une intégrité irréprochable des produits. Notre exigence d’excellence nous permet de proposer un rapport qualité-prix exceptionnel tout en maintenant une qualité de premier plan. LaboPeptide™ est fier de soutenir la communauté scientifique avec des produits fiables et des ressources de recherche à jour qui contribuent à faire progresser l’étude des peptides et des protéines.</p>
           <Link className="btn btn-dark" to="/about-us-3/">En savoir plus <IconArrowCircle /></Link>
         </div>
       </section>

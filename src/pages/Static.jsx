@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PageTitle } from '../components/Bits'
+import PageTitle from '../components/PageTitle'
+import Seo from '../components/Seo'
 import { SITE } from '../config'
 import { IconMail, IconTelegram, IconWhatsApp } from '../components/Icons'
 import { COAS, IMG } from './content'
@@ -9,6 +10,7 @@ import { FeatureCard, FaqList, ScienceBlocks } from './Sections'
 export function About() {
   return (
     <>
+      <Seo path="/about-us-3/" />
       <section className="intro container">
         <h1>À propos de LABO Peptide</h1>
         <p>Chez LABO Peptide, nous nous engageons à vous proposer les peptides les plus avancés, sûrs et efficaces pour vos objectifs de bien-être, de forme physique et de soin de la peau. Notre mission : allier science et innovation pour proposer des peptides de haute qualité qui renforcent naturellement votre corps.</p>
@@ -24,7 +26,7 @@ export function About() {
       </section>
       <section className="container section">
         <h2 className="section-h center">Notre laboratoire &amp; assurance qualité</h2>
-        <p className="lead center">Tous les peptides MIA sont fabriqués dans des laboratoires de pointe selon des normes de contrôle qualité strictes. Chaque lot est testé pour sa pureté, sa puissance et sa sécurité, pour vous garantir le meilleur à chaque fois.</p>
+        <p className="lead center">Tous les peptides Labo Peptide sont fabriqués dans des laboratoires de pointe selon des normes de contrôle qualité strictes. Chaque lot est testé pour sa pureté, sa puissance et sa sécurité, pour vous garantir le meilleur à chaque fois.</p>
         <div className="features three">
           <FeatureCard img={IMG.lab} title="Des scientifiques experts" text="Notre équipe de chercheurs et de techniciens de laboratoire développe sans relâche des solutions peptidiques innovantes, alliant science et précision pour des résultats constants." />
           <FeatureCard img={IMG.brand} title="Certifiés & testés" text="Tous nos produits sont testés par des laboratoires indépendants pour garantir conformité, sécurité et fiabilité. La transparence est au cœur de notre activité, pour que chaque achat se fasse en toute confiance." />
@@ -41,12 +43,13 @@ export function About() {
 }
 
 export function Science() {
-  return <><PageTitle title="Notre science" crumbs={[<Link to="/">Accueil</Link>, 'Notre science']} /><ScienceBlocks /></>
+  return <><Seo path="/our-science/" /><PageTitle title="Notre science" crumbs={[<Link to="/">Accueil</Link>, 'Notre science']} /><ScienceBlocks /></>
 }
 
 export function Faqs() {
   return (
     <>
+      <Seo path="/faqs/" />
       <PageTitle title="FAQ" crumbs={[<Link to="/">Accueil</Link>, 'FAQ']} />
       <section className="container section narrow">
         <h4 className="boxed-title">Questions fréquentes</h4>
@@ -61,11 +64,12 @@ export function Certificate() {
   const [big, setBig] = useState(null)
   return (
     <>
+      <Seo path="/coa/" />
       <PageTitle title="Certificats d’analyse" crumbs={[<Link to="/">Accueil</Link>, 'Certificats']} />
       <section className="container section">
-        <div className="coa-grid">{COAS.map((c) => <button key={c} onClick={() => setBig(c)}><img src={c} alt="Certificat d’analyse" loading="lazy" /></button>)}</div>
+        <div className="coa-grid">{COAS.map((c) => <button key={c} onClick={() => setBig(c)}><img src={c} alt="Certificat d’analyse" loading="lazy" decoding="async" /></button>)}</div>
       </section>
-      {big && <div className="modal-wrap" onClick={() => setBig(null)}><img className="lightbox" src={big} alt="Certificat d’analyse" /></div>}
+      {big && <div className="modal-wrap" onClick={() => setBig(null)}><img className="lightbox" src={big} alt="Certificat d’analyse" loading="lazy" decoding="async" /></div>}
     </>
   )
 }
@@ -80,12 +84,13 @@ export function Contact() {
   }
   return (
     <>
+      <Seo path="/contact-us/" />
       <PageTitle title="Contactez-nous" crumbs={[<Link to="/">Accueil</Link>, 'Contact']} />
       <section className="container section contact">
         <div className="contact-info">
           <h4>Nos coordonnées</h4>
           <a className="contact-line wa" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer"><IconWhatsApp /> WhatsApp <span>+{SITE.whatsapp}</span></a>
-          <a className="contact-line tg" href={SITE.telegram} target="_blank" rel="noreferrer"><IconTelegram /> Telegram <span>@miapepptide</span></a>
+          <a className="contact-line tg" href={SITE.telegram} target="_blank" rel="noreferrer"><IconTelegram /> Telegram <span>@labopeptide</span></a>
           <a className="contact-line mail" href={`mailto:${SITE.email}`}><IconMail /> E-mail <span>{SITE.email}</span></a>
         </div>
         <form className="contact-form" onSubmit={submit}>
@@ -107,6 +112,7 @@ export function Contact() {
 export function Refund() {
   return (
     <>
+      <Seo path="/refund_returns/" />
       <section className="intro container">
         <h1>Livraison, retours &amp; remboursements</h1>
         <p>Votre satisfaction et votre confiance sont au cœur de tout ce que nous faisons.</p>
@@ -158,11 +164,12 @@ export function Refund() {
 export function Privacy() {
   return (
     <>
+      <Seo path="/privacy-policy/" />
       <PageTitle title="Politique de confidentialité" crumbs={[<Link to="/">Accueil</Link>, 'Confidentialité']} />
       <section className="container section narrow policy">
         <div>
           <h2>Qui sommes-nous</h2>
-          <p>L’adresse de notre site est miapepptide.com. Pour toute question relative à vos données, contactez-nous à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p>L’adresse de notre site est labopeptide.com. Pour toute question relative à vos données, contactez-nous à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
           <h2>Données collectées</h2>
           <p>Lorsque vous passez commande ou nous contactez, nous collectons les informations que vous fournissez (nom, adresse, téléphone, e-mail) uniquement pour traiter votre commande et répondre à votre demande. Votre panier, vos favoris et vos préférences sont stockés localement dans votre navigateur.</p>
           <h2>Cookies</h2>
@@ -178,6 +185,7 @@ export function Privacy() {
 export function Blog() {
   return (
     <>
+      <Seo path="/blog/" />
       <PageTitle title="Blog" crumbs={[<Link to="/">Accueil</Link>, 'Blog']} />
       <section className="container section"><div className="empty"><p>Aucun article pour le moment.</p><Link className="btn" to="/our-science/">Découvrir notre science</Link></div></section>
     </>

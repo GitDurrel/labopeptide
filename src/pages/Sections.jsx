@@ -6,7 +6,7 @@ import { IconChevron } from '../components/Icons'
 export function FeatureCard({ img, title, text }) {
   return (
     <div className="feature">
-      <div className="feature-img"><img src={img} alt={title} loading="lazy" /></div>
+      <div className="feature-img"><img src={img} alt={title} loading="lazy" decoding="async" /></div>
       <h3>{title}</h3>
       <p>{text}</p>
     </div>
@@ -31,7 +31,7 @@ export function ScienceBlocks() {
   return (
     <>
       <section className="science-hero container">
-        <img src={IMG.brand} alt="LABO Peptide" />
+        <img src={IMG.brand} alt="LABO Peptide" loading="lazy" decoding="async" />
         <p>Découvrez la science qui se cache derrière nos peptides, formulés pour la performance, la santé et la longévité. Fondés sur la recherche, conçus pour des résultats.</p>
       </section>
       <section className="container section">
@@ -39,7 +39,7 @@ export function ScienceBlocks() {
         <div className="features">{FEATURED.map(([img, t, d]) => <FeatureCard key={t} img={img} title={t} text={d} />)}</div>
       </section>
       <section className="container section rnd">
-        <img src={IMG.lab} alt="Laboratoire" loading="lazy" />
+        <img src={IMG.lab} alt="Laboratoire" loading="lazy" decoding="async" />
         <div className="boxed">
           <h4>Recherche &amp; développement</h4>
           <p>Nos peptides sont développés dans des laboratoires de pointe par des scientifiques experts. Chaque lot est soumis à des tests rigoureux de pureté, de puissance et d’efficacité.</p>

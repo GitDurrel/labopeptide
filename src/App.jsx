@@ -1,12 +1,30 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { StoreProvider } from './store'
 import Layout from './components/Layout'
-import Home from './pages/Home'
-import Shop from './pages/Shop'
-import Product from './pages/Product'
-import { Account, Cart, Checkout, Compare, Wishlist } from './pages/CartPages'
-import { About, Blog, Certificate, Contact, Faqs, Privacy, Refund, Science } from './pages/Static'
-import NotFound from './pages/NotFound'
+
+// Chaque page est chargée seulement quand le visiteur l'ouvre.
+const Home = lazy(() => import('./pages/Home'))
+const Shop = lazy(() => import('./pages/Shop'))
+const Product = lazy(() => import('./pages/Product'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+const cartPage = (name) => lazy(() => import('./pages/CartPages').then((m) => ({ default: m[name] })))
+const Account = cartPage('Account')
+const Cart = cartPage('Cart')
+const Checkout = cartPage('Checkout')
+const Compare = cartPage('Compare')
+const Wishlist = cartPage('Wishlist')
+
+const staticPage = (name) => lazy(() => import('./pages/Static').then((m) => ({ default: m[name] })))
+const About = staticPage('About')
+const Blog = staticPage('Blog')
+const Certificate = staticPage('Certificate')
+const Contact = staticPage('Contact')
+const Faqs = staticPage('Faqs')
+const Privacy = staticPage('Privacy')
+const Refund = staticPage('Refund')
+const Science = staticPage('Science')
 
 export default function App() {
   return (

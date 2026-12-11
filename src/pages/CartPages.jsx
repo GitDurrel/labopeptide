@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store'
 import { SITE, money, waLink } from '../config'
-import { PageTitle, Price as ProductPrice } from '../components/Bits'
+import { Price as ProductPrice } from '../components/Bits'
+import PageTitle from '../components/PageTitle'
+import Seo from '../components/Seo'
 import { IconClose, IconWhatsApp } from '../components/Icons'
 import { bySlug, trOpt } from '../data'
 import ProductCard from '../components/ProductCard'
@@ -21,6 +23,7 @@ export function Cart() {
   const { cart, updateQty, removeItem, subtotal } = useStore()
   return (
     <>
+      <Seo path="/cart/" />
       <PageTitle title="Panier" crumbs={[<Link to="/">Accueil</Link>, 'Panier']} />
       <div className="container section">
         {cart.length === 0 ? (
@@ -36,7 +39,7 @@ export function Cart() {
                 {cart.map((i) => (
                   <tr key={i.key}>
                     <td><button className="rm" aria-label="Retirer" onClick={() => removeItem(i.key)}><IconClose /></button></td>
-                    <td><img src={i.image} alt="" /></td>
+                    <td><img src={i.image} alt="" loading="lazy" decoding="async" /></td>
                     <td data-label="Produit"><Link to={`/product/${i.slug}/`}>{i.name}</Link>{i.variation && <small>Spécification : {i.variation}</small>}</td>
                     <td data-label="Prix">{money(i.price)}</td>
                     <td data-label="Quantité"><div className="qty">
@@ -75,6 +78,7 @@ export function Checkout() {
   }
   return (
     <>
+      <Seo path="/checkout/" />
       <PageTitle title="Commande" crumbs={[<Link to="/">Accueil</Link>, 'Commande']} />
       <div className="container section">
         {done ? (
@@ -117,6 +121,7 @@ export function Wishlist() {
   const items = wishlist.map((s) => bySlug[s]).filter(Boolean)
   return (
     <>
+      <Seo path="/wishlist/" />
       <PageTitle title="Favoris" crumbs={[<Link to="/">Accueil</Link>, 'Favoris']} />
       <div className="container section">
         {items.length ? <div className="grid grid-4 bordered">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
@@ -131,12 +136,13 @@ export function Compare() {
   const items = compare.map((s) => bySlug[s]).filter(Boolean)
   return (
     <>
+      <Seo path="/compare/" />
       <PageTitle title="Comparateur" crumbs={[<Link to="/">Accueil</Link>, 'Comparateur']} />
       <div className="container section">
         {items.length ? (
           <div className="compare-wrap"><table className="compare">
             <tbody>
-              <tr><th /> {items.map((p) => <td key={p.slug}><button className="link" onClick={() => toggleCompare(p.slug)}>Retirer</button><img src={p.images[0]} alt="" /><Link to={`/product/${p.slug}/`}>{p.name}</Link></td>)}</tr>
+              <tr><th /> {items.map((p) => <td key={p.slug}><button className="link" onClick={() => toggleCompare(p.slug)}>Retirer</button><img src={p.images[0]} alt="" loading="lazy" decoding="async" /><Link to={`/product/${p.slug}/`}>{p.name}</Link></td>)}</tr>
               <tr><th>Prix</th>{items.map((p) => <td key={p.slug}><ProductPrice p={p} /></td>)}</tr>
               <tr><th>Note</th>{items.map((p) => <td key={p.slug}>{p.rating.toFixed(2).replace('.', ',')} / 5 ({p.reviews})</td>)}</tr>
               <tr><th>Options</th>{items.map((p) => <td key={p.slug}>{p.attributes.map((a) => a.options.map(trOpt).join(', ')).join(' | ') || '—'}</td>)}</tr>
@@ -153,6 +159,7 @@ export function Account() {
   const sub = (e) => { e.preventDefault(); setMsg('L’espace client sera bientôt disponible. En attendant, commandez via WhatsApp ou la page de commande.') }
   return (
     <>
+      <Seo path="/my-account/" />
       <PageTitle title="Mon compte" crumbs={[<Link to="/">Accueil</Link>, 'Mon compte']} />
       <div className="container section account">
         {msg && <p className="notice full">{msg}</p>}

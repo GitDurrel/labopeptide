@@ -1,6 +1,6 @@
 export const FAQS = [
   ['Que sont les peptides ?', 'Les peptides sont de courtes chaînes d’acides aminés qui servent de briques de base aux protéines et jouent un rôle essentiel dans de nombreuses fonctions de l’organisme.'],
-  ['Comment fonctionnent les peptides MIA ?', 'Ils interagissent avec des récepteurs et des voies cellulaires spécifiques pour soutenir la croissance musculaire, la santé de la peau, le métabolisme et le bien-être général.'],
+  ['Comment fonctionnent les peptides Labo Peptide ?', 'Ils interagissent avec des récepteurs et des voies cellulaires spécifiques pour soutenir la croissance musculaire, la santé de la peau, le métabolisme et le bien-être général.'],
   ['Ces produits sont-ils sûrs ?', 'Oui, tous nos peptides sont formulés et testés pour leur pureté et leur qualité afin de garantir leur sécurité lorsqu’ils sont utilisés conformément aux indications.'],
   ['Ai-je besoin d’une ordonnance ?', 'Certains peptides peuvent nécessiter une ordonnance. Consultez votre professionnel de santé pour obtenir des conseils sur des produits spécifiques.'],
   ['Comment conserver les peptides ?', 'Conservez-les dans un endroit frais et sec, de préférence au réfrigérateur, à l’abri de la lumière directe du soleil pour une stabilité optimale.'],
@@ -25,7 +25,7 @@ const I = (n) => '/images/' + n
 export const IMG = {
   hero: I('2026_05_37-2.png'),
   lab: I('2021_09_Gemini_Generated_Image_1f59v81f59v81f59-e1762814278782.png'),
-  brand: I('2026_05_Brand-1.png'),
+  brand: I('logo-card.svg'),
   alpha: I('2026_05_product-12-3.png'),
   beta: I('2026_05_broduct-12-B-2.png'),
   gamma: I('2026_05_brand-3-1.png'),

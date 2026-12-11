@@ -34,7 +34,7 @@ export default function ProductCard({ p, hot = false, showExcerpt = false, large
           {off > 0 && <span className="badge badge-off">-{off}%</span>}
           {hot && <span className="badge badge-hot">Hot</span>}
         </div>
-        <Link to={url}><img src={p.images[0]} alt={p.name} loading="lazy" /></Link>
+        <Link to={url}><img src={p.images[0]} alt={p.name} loading="lazy" decoding="async" /></Link>
         <div className="card-actions">
           <button title="Comparer" className={compare.includes(p.slug) ? 'on' : ''} onClick={() => toggleCompare(p.slug)}><IconCompare /></button>
           <button title="Aperçu rapide" onClick={() => setQuickView(p.slug)}><IconEye /></button>

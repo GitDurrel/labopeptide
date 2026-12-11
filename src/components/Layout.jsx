@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { SITE, money } from '../config'
 import { useStore } from '../store'
-import { bySlug } from '../data'
-import QuickView from './QuickView'
 import {
   IconCart, IconClose, IconFacebook, IconLinkedin, IconMail, IconMenu, IconPinterest, IconSearch, IconTelegram, IconWhatsApp, IconX, IconHeart,
 } from './Icons'
+
+const QuickView = lazy(() => import('./QuickView'))
 
 export const NAV = [
   ['/', 'Accueil'], ['/about-us-3/', 'À propos'], ['/contact-us/', 'Contact'], ['/our-science/', 'Notre science'],
@@ -42,7 +42,7 @@ function CartDrawer() {
             <ul className="mini-cart">
               {cart.map((i) => (
                 <li key={i.key}>
-                  <img src={i.image} alt="" />
+                  <img src={i.image} alt="" loading="lazy" decoding="async" />
                   <div>
                     <Link to={`/product/${i.slug}/`} onClick={() => setCartOpen(false)}>{i.name}</Link>
                     {i.variation && <small>{i.variation}</small>}
@@ -117,7 +117,7 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <img className="logo footer-logo" src={SITE.logo} alt={SITE.name} />
+          <img className="logo footer-logo" src={SITE.logoLight} alt={SITE.name} width="497" height="100" loading="lazy" decoding="async" />
           <p className="footer-mission">Notre mission : allier science et innovation pour proposer des peptides de haute qualité qui renforcent naturellement votre corps.</p>
         </div>
         <div>
@@ -138,7 +138,7 @@ function Footer() {
           <h4>Nous contacter</h4>
           <ul>
             <li><a href={`mailto:${SITE.email}`}>E-mail : {SITE.email}</a></li>
-            <li><a href={`tel:+${SITE.phone}`}>Téléphone : {SITE.phone}</a></li>
+            <li><a href={`tel:${SITE.phone}`}>Téléphone : {SITE.phone}</a></li>
             <li>7j/7 – 24h/24</li>
           </ul>
         </div>
@@ -178,7 +178,7 @@ export default function Layout() {
       <header className="header">
         <div className="container header-in">
           <button className="burger" onClick={() => setMenu(true)} aria-label="Menu"><IconMenu /></button>
-          <Link to="/" className="brand"><img className="logo" src={SITE.logo} alt={SITE.name} /></Link>
+          <Link to="/" className="brand"><img className="logo" src={SITE.logo} alt={SITE.name} width="497" height="100" /></Link>
           <SearchForm />
           <div className="header-tools">
             <Link to="/wishlist/" className="tool wish" aria-label="Favoris"><IconHeart />{wishlist.length > 0 && <em>{wishlist.length}</em>}</Link>
@@ -199,11 +199,13 @@ export default function Layout() {
         <NavLink to="/wishlist/">Favoris</NavLink>
         <NavLink to="/my-account/">Mon compte</NavLink>
       </aside>
-      <main><Outlet /></main>
+      <main>
+        <Suspense fallback={<div className="page-loading" role="status" aria-label="Chargement" />}><Outlet /></Suspense>
+      </main>
       <Footer />
       <CartDrawer />
       <Floating />
-      {quickView && bySlug[quickView] && <QuickView p={bySlug[quickView]} />}
+      {quickView && <Suspense fallback={null}><QuickView slug={quickView} /></Suspense>}
       <nav className="mobile-bar">
         <Link to="/shop/">Boutique</Link>
         <Link to="/wishlist/">Favoris <em>{wishlist.length}</em></Link>
