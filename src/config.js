@@ -2,7 +2,7 @@ export const SITE = {
   name: 'PEPTIDE DES LABORATOIRES',
   brand: 'Labo Peptide',
   url: 'https://labopeptide.com', // adresse officielle, sans / final (canonical, sitemap)
-  email: 'support@labopeptide.com',
+  email: 'labopeptides@gmail.com',
   phone: '+33753012117',
   whatsapp: '33753012117',
   telegram: 'https://t.me/+16367758198',
