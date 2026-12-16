@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://labopeptide.com', // adresse officielle, sans / final (canonical, sitemap)
   email: 'labopeptides@gmail.com',
   phone: '+33753012117',
-  whatsapp: '33753012117',
+  whatsapp: '33772213517',
   telegram: 'https://t.me/+16367758198',
   topbar: 'Bonjour cher client, bienvenue dans le plus grand groupe de peptides',
   logo: '/images/logo.svg',
